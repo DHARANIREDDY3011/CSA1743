@@ -1,0 +1,28 @@
+% --- Knowledge Base ---
+condition(cloudy, rainy).
+condition(humid, rainy).
+condition(clear_sky, sunny).
+condition(dry, sunny).
+condition(low_pressure, windy).
+condition(moving_air, windy).
+condition(dark_clouds, stormy).
+condition(thunder, stormy).
+condition(cold, snowy).
+condition(clouds, snowy).
+
+% --- Ask user for each condition ---
+ask(C) :-
+    write('Is it '), write(C), write('? (yes/no): '),
+    read(Reply), Reply = yes.
+
+% --- Backward chaining: prove weather type ---
+has_weather(Weather) :-
+    condition(C1, Weather), ask(C1),
+    condition(C2, Weather), C1 \= C2, ask(C2),
+    write('The weather is likely: '), write(Weather), nl, !.
+
+% --- Start the system ---
+start :-
+    write('--- Backward Chaining Weather Prediction System ---'), nl,
+    (has_weather(_);
+     write('No matching weather condition found.'), nl).

@@ -1,0 +1,23 @@
+% --- Knowledge Base ---
+rule(rainy, [cloudy, humid]).
+rule(sunny, [clear_sky, dry]).
+rule(windy, [low_pressure, moving_air]).
+rule(stormy, [dark_clouds, thunder]).
+rule(snowy, [cold, clouds]).
+
+% --- Ask user for facts ---
+ask(S) :-
+    write('Is it '), write(S), write('? (yes/no): '),
+    read(Reply), Reply = yes.
+
+% --- Forward chaining rule checking ---
+forward_chain(Weather) :-
+    rule(Weather, Conditions),
+    forall(member(C, Conditions), ask(C)),
+    write('The weather condition is likely: '), write(Weather), nl, !.
+
+% --- Start the system ---
+start :-
+    write('--- Forward Chaining Weather Prediction System ---'), nl,
+    (forward_chain(_);
+     write('No matching weather condition found.'), nl).
